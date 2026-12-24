@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>First Post</h1>
+
+    <p>Start of my blog.</p>
+
+    <p>My thought tome.</p>
+
+    <p id="interactive" class="typewriter">Where do thoughts come from?</p>
+
+    <button onclick="newThought()">More thoughts!</button>
+
+    <script>
+        console.log("Hello, World!");
+        
+        let visibleThoughts = document.querySelector("#interactive");
+
+        let thoughts = [
+            "Where do thoughts come from?",
+            "How do we know there are thoughts?",
+            "Why are thoughts?",
+            "Why is thought spelled with so many unpronounced consonants?",
+            "THINKING ....",
+            "The process in my brain which generates thoughts feels separate from the part that critiques the thought",
+            "Thoughts arise from stimuli in the environment and from other thoughts",
+            "Thoughts can breed in the dark recesses of the mind",
+            "'Thot' means 'That Ho Over There'",
+            "Can I think my way out of thinking?",
+            "When does a thought cease to be a thought?"
+        ];
+
+        let timeoutId = null;
+
+        let typeText = (text, speed = 50) => {
+            clearTimeout(timeoutId);
+            visibleThoughts.textContent = "";
+            let charIndex = 0;
+
+            function typeNextChar() {
+                if (charIndex < text.length) {
+                    visibleThoughts.textContent += text.charAt(charIndex);
+                    charIndex++;
+                    timeoutId = setTimeout(typeNextChar, speed);
+                }
+            }
+
+            typeNextChar()
+        }
+    
+        let newThought = () => {
+            phraseIdx = Math.floor(Math.random() * thoughts.length);
+            typeText(thoughts[phraseIdx], 30);
+        }
+    </script>
+</body>
+</html>
